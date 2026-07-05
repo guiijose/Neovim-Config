@@ -1,5 +1,20 @@
 return {
   {
+    "hrsh7th/nvim-cmp",
+    opts = function(_, opts)
+      opts.sources = opts.sources or {}
+      for _, source in ipairs(opts.sources) do
+        if source.name == "nvim_lsp" then
+          source.entry_filter = function(entry)
+            return require("cmp").lsp.CompletionItemKind.Text ~= entry:get_kind()
+          end
+        end
+      end
+      return opts
+    end,
+  },
+
+  {
     "stevearc/conform.nvim",
     -- event = 'BufWritePre', -- uncomment for format on save
     opts = require "configs.conform",

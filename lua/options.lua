@@ -17,3 +17,15 @@ vim.o.autoread = true
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
   command = "checktime",
 })
+
+-- Disable inline diagnostic virtual text, keep signs and underlines
+vim.diagnostic.config({
+  virtual_text = false,
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  float = {
+    border = "rounded",
+    source = "always", -- shows the source of the error (e.g., eslint, tsserver)
+  },
+})
